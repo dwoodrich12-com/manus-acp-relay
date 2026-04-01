@@ -1,0 +1,15 @@
+services:
+  - type: web
+    name: manus-acp-relay
+    runtime: python
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn main:app --host 0.0.0.0 --port $PORT
+    envVars:
+      - key: RELAY_TOKEN
+        value: X8D6h7tbmwXBw90L2KM2zBEZ_A5rH1enAfvhsG-3Th4qyXPwbdRmn77okCiyI3Ej
+      - key: ADMIN_TOKEN
+        generateValue: true
+      - key: MANUS_TARGET_URL
+        value: https://8765-iz141owizjjkqgr1bpp3m-47307d0d.us1.manus.computer/acp
+      - key: MANUS_ACP_TOKEN
+        value: X8D6h7tbmwXBw90L2KM2zBEZ_A5rH1enAfvhsG-3Th4qyXPwbdRmn77okCiyI3Ej
